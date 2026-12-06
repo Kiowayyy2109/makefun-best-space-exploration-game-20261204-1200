@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Reach — a space exploration game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <header id="hud-top">
+    <div class="hud-brand">EMBER REACH <span class="hud-sub">survey vessel Kestrel</span></div>
+    <div class="hud-meters">
+      <div class="meter"><label>FUEL</label><div class="bar"><div id="fuel-bar" class="fill fuel"></div></div><span id="fuel-num">100</span></div>
+      <div class="meter"><label>HULL</label><div class="bar"><div id="hull-bar" class="fill hull"></div></div><span id="hull-num">100</span></div>
+    </div>
+    <div class="hud-res">
+      <div class="res"><label>ORE</label><b id="ore-num">0</b></div>
+      <div class="res"><label>CREDITS</label><b id="credits-num">40</b></div>
+      <div class="res"><label>DATA</label><b id="data-num">0</b></div>
+      <div class="res"><label>RELICS</label><b id="relics-num">0/3</b></div>
+      <div class="res"><label>SURVEYED</label><b id="survey-num">0/7</b></div>
+      <div class="res"><label>CLOCK</label><b id="clock-num">T+00:00</b></div>
+    </div>
+  </header>
+
+  <aside id="objectives">
+    <h2>OBJECTIVES</h2>
+    <ol>
+      <li id="obj-survey">Survey all 7 planets <span>0/7</span></li>
+      <li id="obj-relic">Recover 3 lost relics <span>0/3</span></li>
+      <li id="obj-return">Return to Wayfarer Gate</li>
+    </ol>
+    <div id="target-box">
+      <h2>TARGET</h2>
+      <div id="target-name">— none —</div>
+      <div id="target-info">Click a planet, station or signal to fly there.</div>
+      <div id="target-actions"></div>
+    </div>
+  </aside>
+
+  <aside id="log-panel">
+    <h2>DISCOVERY LOG</h2>
+    <ol id="log-list"></ol>
+  </aside>
+
+  <footer id="hud-bottom">
+    <span><b>WASD / arrows</b> thrust</span>
+    <span><b>Click</b> fly to target</span>
+    <span><b>F</b> scan</span>
+    <span><b>E</b> mine</span>
+    <span><b>Q</b> dock / trade</span>
+    <span><b>Space</b> brake</span>
+    <span><b>Wheel</b> zoom</span>
+    <span><b>R</b> restart</span>
+    <span id="hint">Fly. Scan. Bring the Reach home.</span>
+  </footer>
+
+  <canvas id="minimap" width="190" height="190"></canvas>
+
+  <div id="banner" class="hidden"></div>
+  <div id="endcard" class="hidden">
+    <h1 id="end-title"></h1>
+    <p id="end-text"></p>
+    <p id="end-score"></p>
+    <button id="end-restart">Fly again (R)</button>
+  </div>
+</div>
+
+<script src="js/rng.js"></script>
+<script src="js/world.js"></script>
+<script src="js/log.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
